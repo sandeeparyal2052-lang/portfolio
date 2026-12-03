@@ -137,30 +137,46 @@ html.dark .grid-backdrop {
 
 /* ---------- Title block (signature motif) ---------- */
 .title-block {
-  border: 1px solid rgba(46, 110, 158, 0.35);
+  border: 1px solid rgba(46, 110, 158, 0.45);
   font-family: var(--font-mono);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px 24px;
   padding: 16px;
   margin: 0;
-  background: var(--surface);
-  backdrop-filter: blur(2px);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(6px);
 }
 html.dark .title-block {
-  border-color: rgba(140, 178, 204, 0.35);
+  border-color: rgba(140, 178, 204, 0.42);
+  background: rgba(14, 27, 41, 0.78);
+}
+.hero-side .title-block {
+  background: rgba(237, 240, 242, 0.9);
+  backdrop-filter: blur(8px);
+}
+html.dark .hero-side .title-block {
+  background: rgba(14, 27, 41, 0.88);
 }
 .title-block dt {
   font-size: 11px;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--graphite);
+  color: #1d4e73;
   margin: 0;
+}
+html.dark .title-block dt {
+  color: #9ac2e0;
 }
 .title-block dd {
   font-size: 13.5px;
-  color: var(--text);
+  font-weight: 500;
+  color: var(--ink);
   margin: 4px 0 0;
+}
+html.dark .title-block dd {
+  color: #f4f7f9;
 }
 .title-block dd a {
   color: inherit;
