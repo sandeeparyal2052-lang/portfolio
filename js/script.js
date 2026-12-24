@@ -1,7 +1,7 @@
 /* ==========================================================================
    SANDEEP ARYAL — PORTFOLIO SCRIPT
    Vanilla JS, no build step, no dependencies. Handles: dark/light mode,
-   mobile nav toggle, gallery filtering, scroll-reveal animations, and the
+   mobile nav toggle, gallery filtering, current-section highlight, and the
    contact form (which opens a pre-filled email — see initContactForm).
    ========================================================================== */
 
@@ -219,31 +219,30 @@
     });
   }
 
-  /* ---------- Scroll reveal ---------- */
-  function initScrollReveal() {
-    var elements = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window) || !elements.length) {
-      elements.forEach(function (el) {
-        el.classList.add("is-visible");
-      });
-      return;
-    }
+  /* ---------- Highlight the current section in the nav ---------- */
+  function initActiveNav() {
+    var links = document.querySelectorAll(".primary-nav a");
+    var sections = document.querySelectorAll("main > section");
+    if (!("IntersectionObserver" in window)) return;
 
     var observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) return;
+          links.forEach(function (link) {
+            if (link.getAttribute("href") === "#" + entry.target.id) {
+              link.setAttribute("aria-current", "true");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
         });
       },
-      { threshold: 0.15 }
+      { rootMargin: "-40% 0px -59% 0px" }
     );
 
-    elements.forEach(function (el, i) {
-      el.style.animationDelay = (i % 4) * 60 + "ms";
-      observer.observe(el);
+    sections.forEach(function (section) {
+      observer.observe(section);
     });
   }
 
@@ -304,7 +303,7 @@
     );
 
     initGalleryFilter(gallerySlider);
-    initScrollReveal();
+    initActiveNav();
     initContactForm();
     initBackToTop();
     initFooterYear();
