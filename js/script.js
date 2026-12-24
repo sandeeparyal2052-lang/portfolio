@@ -247,22 +247,81 @@
   }
 
   /* ---------- Contact form ---------- */
-  // No backend is wired up. Submitting opens the visitor's email client with
-  // the message pre-filled. To collect submissions directly, swap this for a
-  // real form handler (e.g. Formspree, Netlify Forms, or a small server).
+  // Submits messages to the Express backend (/api/contact), which validates
+  // the input and forwards it to the portfolio owner's email inbox.
   function initContactForm() {
     var form = document.getElementById("contact-form");
     if (!form) return;
 
+    var submitBtn = document.getElementById("contact-submit");
+    var statusEl = document.getElementById("contact-status");
+    var defaultBtnLabel = submitBtn ? submitBtn.textContent : "Send Message";
+
+    function showStatus(text, type, showFallbackEmail) {
+      if (!statusEl) return;
+      statusEl.hidden = false;
+      statusEl.className = "form-status " + (type === "success" ? "is-success" : "is-error");
+      statusEl.textContent = text;
+      if (showFallbackEmail) {
+        statusEl.appendChild(document.createTextNode(" "));
+        var link = document.createElement("a");
+        link.href = "mailto:er.sandeeparyal@gmail.com";
+        link.textContent = "Email er.sandeeparyal@gmail.com";
+        statusEl.appendChild(link);
+      }
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var name = form.elements["name"].value;
-      var email = form.elements["email"].value;
-      var message = form.elements["message"].value;
 
-      var subject = encodeURIComponent("Portfolio inquiry from " + (name || "website visitor"));
-      var body = encodeURIComponent(message + "\n\n\u2014 " + name + " (" + email + ")");
-      window.location.href = "mailto:er.sandeeparyal@gmail.com?subject=" + subject + "&body=" + body;
+      var payload = {
+        name: form.elements["name"].value,
+        email: form.elements["email"].value,
+        message: form.elements["message"].value,
+        website: form.elements["website"] ? form.elements["website"].value : ""
+      };
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+      }
+      if (statusEl) {
+        statusEl.hidden = true;
+      }
+
+      fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (response) {
+          return response
+            .json()
+            .catch(function () {
+              return {};
+            })
+            .then(function (data) {
+              return { status: response.status, ok: response.ok, data: data };
+            });
+        })
+        .then(function (res) {
+          if (res.ok && res.data && res.data.ok) {
+            form.reset();
+            showStatus(res.data.message || "Your message has been sent. Thank you for reaching out!", "success", false);
+          } else {
+            var message = (res.data && res.data.message) || "Could not send your message right now. Please try again.";
+            showStatus(message, "error", !(res.data && res.data.needsActivation) && res.status >= 500);
+          }
+        })
+        .catch(function () {
+          showStatus("Network error while sending your message. Please try again or email directly.", "error", true);
+        })
+        .finally(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = defaultBtnLabel;
+          }
+        });
     });
   }
 
