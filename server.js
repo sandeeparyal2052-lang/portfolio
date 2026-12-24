@@ -14,8 +14,9 @@ const staticDir = isProduction && fs.existsSync(path.join(__dirname, 'dist', 'in
   ? path.join(__dirname, 'dist')
   : __dirname;
 
-// Explicitly serve uploaded images directory
+// Explicitly serve uploaded images directory and public assets directory
 app.use('/images', express.static(path.join(__dirname, 'images')));
+app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.static(staticDir));
 
 app.get('*', (req, res) => {

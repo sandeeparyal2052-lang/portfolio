@@ -19,4 +19,9 @@ for (const asset of assetsToCopy) {
   }
 }
 
+if (fs.existsSync('public/assets')) {
+  fs.cpSync('public/assets', path.join(distDir, 'assets'), { recursive: true });
+  console.log('Copied public/assets -> dist/assets');
+}
+
 console.log('Build completed successfully.');
