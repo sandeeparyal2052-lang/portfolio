@@ -3,17 +3,16 @@
 No build step, no framework, no dependencies. Open `index.html` in a
 browser, or host the folder as-is on any static host.
 
-The visual language borrows from civil-engineering drawing sheets:
-dimension lines, a recurring "title block" (the small labeled data table
-in the hero and Contact section), a section numbering system
-("SHEET 01", "SHEET 02"...), and a faint blueprint grid backdrop.
+The design uses white pages with deep navy bands, one brick accent, serif
+headings and a clean sans-serif for text. Section headings sit to the left
+of their content on wide screens.
 
 ## File structure
 
 ```
 index.html        All page content and structure (single page)
 css/styles.css     All styling — colors, type, layout, components
-js/script.js       Dark mode, mobile nav, gallery filter, scroll reveal, contact form
+js/script.js       Dark mode, mobile nav, gallery filter, current-section highlight, contact form
 images/            Placeholder SVGs (profile, projects, gallery) — swap for real photos
 documents/         Resume, CV, and certificate PDFs
 ```
@@ -59,14 +58,15 @@ edit text in place.
 Drop a `.jpg`/`.png`/`.webp` into `/images` and either overwrite the
 placeholder file (same filename) or update the `src` in `index.html`.
 
+The hero portrait is `images/profile-cutout.webp` (transparent background).
+
 ### Colors, fonts, and layout
 
 All design tokens are CSS custom properties at the top of
 `css/styles.css` (`:root { ... }`), with the dark-mode overrides in
 `html.dark { ... }` right below. Change those variables to re-theme the
 whole site. Fonts are loaded via Google Fonts in the `<head>` of
-`index.html`: Space Grotesk (display), IBM Plex Sans (body), IBM Plex
-Mono (data/labels/UI text).
+`index.html`: Newsreader (headings) and Hanken Grotesk (everything else).
 
 ### Contact form
 
